@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Golden Treasure Hunt</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: #ffe9a6;
+  background: radial-gradient(circle, #40300d, #090909 75%);
+  text-align: center;
+}
+.container {
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 25px;
+  border: 2px solid #d6a832;
+  border-radius: 18px;
+  background: #17130c;
+  box-shadow: 0 0 25px #b88922;
+}
+h1 { color: #f5c84c; }
+h2 { color: #eac15a; }
+p { line-height: 1.6; }
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 12px 0;
+  border: 1px solid #d6a832;
+  border-radius: 8px;
+  font-size: 17px;
+  text-align: center;
+}
+button {
+  padding: 13px 24px;
+  border: 0;
+  border-radius: 8px;
+  background: #d6a832;
+  color: #17130c;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled { opacity: .4; cursor: not-allowed; }
+.clue {
+  display: none;
+  margin-top: 18px;
+  padding: 15px;
+  border: 1px solid #d6a832;
+  border-radius: 10px;
+  background: #28200e;
+}
+#message { min-height: 28px; color: #f5c84c; }
+.small { color: #c9b98e; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🏆 THE GOLDEN TREASURE HUNT 🏆</h1>
+<p>Six challenges stand between you and the ultimate treasure.</p>
+<p>Answer each question correctly to reveal its golden clue. Keep all five clue numbers for the final calculation!</p>
+
+<div id="questions"></div>
+<div id="final" class="clue">
+<h2>🔐 THE FINAL CHALLENGE</h2>
+<p>Use all five clue numbers and all four mathematical operations (+, −, ×, ÷) to solve this equation:</p>
+<h2>(Clue 1 × Clue 2) + Clue 3 − (Clue 4 ÷ Clue 5)</h2>
+<p>Enter your final answer:</p>
+<input id="finalAnswer" type="number" placeholder="Your final answer">
+<button onclick="checkFinal()">REVEAL THE TREASURE</button>
+<p id="finalMessage"></p>
+</div>
+</div>
+
+<script>
+const challenges = [
+ {q:"What sits on Peter Rabbit's nose?",a:["fly"],c:"16121.052"},
+ {q:"What is the next letter in this sequence: O, T, T, F, F, S, S, E, N, ?",a:["t"],c:"1000"},
+ {q:"What 5-letter English word becomes shorter when you add two letters to it?",a:["short"],c:"1000"},
+ {q:"What starts with E, ends with E, and usually only contains one letter?",a:["envelope"],c:"52"},
+ {q:"Mohamed Salah, Eusébio, Sergio Ramos, Steven Gerrard and Iniesta — when you put all the names together, what do you get?",a:["messi"],c:"2"}
+];
+
+let current = 0;
+const area = document.getElementById("questions");
+
+function showQuestion() {
+ if (current >= challenges.length) {
+   document.getElementById("final").style.display = "block";
+   return;
+ }
+ const item = challenges[current];
+ area.innerHTML = `
+ <div class="clue" style="display:block">
+ <h2>CHALLENGE ${current+1}</h2>
+ <p>${item.q}</p>
+ <input id="answer" type="text" placeholder="Enter your answer">
+ <button onclick="checkAnswer()">SUBMIT ANSWER</button>
+ <p id="message"></p>
+ <div id="revealed" class="clue"></div>
+ </div>`;
+}
+
+function checkAnswer() {
+ const answer = document.getElementById("answer").value.trim().toLowerCase();
+ const item = challenges[current];
+ if (item.a.includes(answer)) {
+   document.getElementById("revealed").style.display = "block";
+   document.getElementById("revealed").innerHTML =
+     `<h2>✨ GOLDEN CLUE ${current+1} ✨</h2><h1>${item.c}</h1>
+     <p>Write this number down. You will need it later.</p>
+     <button onclick="nextQuestion()">CONTINUE</button>`;
+   document.getElementById("message").textContent = "Correct! Well done!";
+   document.getElementById("answer").disabled = true;
+ } else {
+   document.getElementById("message").textContent = "Not quite! Try again.";
+ }
+}
+
+function nextQuestion() {
+ current++;
+ showQuestion();
+}
+
+function checkFinal() {
+ const value = document.getElementById("finalAnswer").value.trim();
+ if (value === "16122026") {
+   document.getElementById("finalMessage").innerHTML =
+     "🎉 CONGRATULATIONS! 🎉<br><br>YOU HAVE UNLOCKED THE GOLDEN TREASURE! 🏆";
+ } else {
+   document.getElementById("finalMessage").textContent =
+     "Not quite! Check your five clues and try again.";
+ }
+}
+
+showQuestion();
+</script>
+</body>
+</html>
