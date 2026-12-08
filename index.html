@@ -128,6 +128,7 @@ function nextQuestion() {
  showQuestion();
 }
 
+
 function checkFinal() {
  const value = document.getElementById("finalAnswer").value.trim();
 
@@ -140,10 +141,28 @@ function checkFinal() {
           alt="The Special Prize"
           style="width:100%;max-width:400px;border:3px solid #d6a832;border-radius:12px;margin-top:15px;">
      <h2>🎁 HERE IS YOUR SPECIAL PRIZE! 🎁</h2>
+     <hr>
+     <h2>⭐ BONUS CHALLENGE ⭐</h2>
+     <p>9 + 10 = ?</p>
+     <input id="bonusAnswer" type="number" placeholder="Enter your answer">
+     <button onclick="checkBonus()">CLAIM 10 BONUS POINTS</button>
+     <p id="bonusMessage"></p>
    `;
  } else {
    document.getElementById("finalMessage").textContent =
      "Not quite! Check your five clues and try again.";
+ }
+}
+
+function checkBonus() {
+ const answer = document.getElementById("bonusAnswer").value.trim();
+
+ if (answer === "21") {
+   document.getElementById("bonusMessage").innerHTML =
+     "😂 YOU STUPID, YOU WIN LOL! 😂<br><br>🏆 YOU EARNED 10 BONUS POINTS!";
+ } else {
+   document.getElementById("bonusMessage").textContent =
+     "Wrong! Try again 😂";
  }
 }
 
