@@ -130,9 +130,17 @@ function nextQuestion() {
 
 function checkFinal() {
  const value = document.getElementById("finalAnswer").value.trim();
+
  if (value === "16122026") {
-   document.getElementById("finalMessage").innerHTML =
-     "🎉 CONGRATULATIONS! 🎉<br><br>YOU HAVE UNLOCKED THE GOLDEN TREASURE! 🏆";
+   document.getElementById("finalMessage").innerHTML = `
+     <h2>🎉 CONGRATULATIONS! 🎉</h2>
+     <h1>YOU HAVE UNLOCKED THE GOLDEN TREASURE! 🏆</h1>
+     <p>You are our Golden Treasure Hunt winner!</p>
+     <img src="istockphoto-179270502-612x612.jpg"
+          alt="The Special Prize"
+          style="width:100%;max-width:400px;border:3px solid #d6a832;border-radius:12px;margin-top:15px;">
+     <h2>🎁 HERE IS YOUR SPECIAL PRIZE! 🎁</h2>
+   `;
  } else {
    document.getElementById("finalMessage").textContent =
      "Not quite! Check your five clues and try again.";
